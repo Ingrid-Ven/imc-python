@@ -1,4 +1,6 @@
 from flask import Flask, render_template, request, redirect, url_for, flash
+from db import execute_query
+
 
 app = Flask(__name__)
 app.secret_key = 'imc_secret_key_2026'
@@ -7,6 +9,13 @@ app.secret_key = 'imc_secret_key_2026'
 @app.route('/')
 def index():
     return render_template('index.html')
+
+@app.route('/usuarios')
+def usuarios():
+    usuarios = execute_query('SELECT * FROM usuarios', fetch=True)
+    return render_template('usuarios.html', usuarios=usuarios)
+
+
 
 
 @app.route('/resultados')
